@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi amorcito💛</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --rose:#f6c1cc;
+  --lav:#cdb4db;
+  --peach:#ffd6c9;
+  --gold:#f5d38a;
+  --card:#ffffff55;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top,var(--peach),var(--rose),var(--lav));
+  font-family:"Segoe UI",system-ui,Arial;
+  color:#fff;
+}
+
+/* contraseña */
+.lock{
+  position:fixed; inset:0;
+  display:flex; justify-content:center; align-items:center;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(6px);
+  z-index:10;
+}
+.lock .card{
+  background:#0006;
+  padding:28px;
+  border-radius:22px;
+  text-align:center;
+  width:90%;
+  max-width:320px;
+}
+input,button{
+  width:100%; padding:12px;
+  border-radius:12px; border:none;
+  margin-top:10px;
+}
+button{background:var(--gold); font-weight:600}
+
+/* regalo */
+.gift{
+  width:240px; height:200px;
+  position:relative;
+  cursor:pointer;
+  text-align:center;
+}
+.box{
+  position:absolute; bottom:0;
+  width:100%; height:120px;
+  background:linear-gradient(#e48bb1,#d16c99);
+  border-radius:0 0 22px 22px;
+}
+.lid{
+  position:absolute; top:0;
+  width:100%; height:90px;
+  background:linear-gradient(#f7a6c1,#e889aa);
+  border-radius:22px 22px 16px 16px;
+  transform-origin:bottom;
+  transition:1.2s cubic-bezier(.25,1.6,.5,1);
+}
+.ribbon-v{
+  position:absolute; left:50%;
+  width:22px; height:100%;
+  background:#b46cc8;
+  transform:translateX(-50%);
+}
+.ribbon-h{
+  position:absolute; top:42%;
+  width:100%; height:22px;
+  background:#b46cc8;
+}
+.open .lid{transform:rotate(-25deg) translateY(-40px)}
+.hide{opacity:0; transform:scale(.7); pointer-events:none}
+
+/* carta */
+.letter{
+  position:absolute;
+  width:92%; max-width:420px;
+  padding:34px 26px 280px;
+  background:var(--card);
+  border-radius:30px;
+  backdrop-filter:blur(16px);
+  box-shadow:0 35px 70px rgba(0,0,0,.35);
+  text-align:center;
+}
+#msg{
+  font-size:clamp(18px,4.6vw,22px);
+  line-height:1.6;
+}
+
+/* gato */
+.cat-end{
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  animation:float 3s ease-in-out infinite;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.25));
+}
+@keyframes float{
+  0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(-6px)}
+}
+
+/* ojos */
+.eye{
+  transform-origin:center;
+  animation:blinkEye 4s infinite;
+}
+@keyframes blinkEye{
+  0%,90%,100%{transform:scaleY(1)}
+  92%,96%{transform:scaleY(0.12)}
+}
+
+/* 🟤 BIGOTES ANIMADOS */
+.whiskers-left{
+  transform-origin:92px 140px;
+  animation:whiskerL 3s ease-in-out infinite;
+}
+.whiskers-right{
+  transform-origin:148px 140px;
+  animation:whiskerR 3s ease-in-out infinite;
+}
+@keyframes whiskerL{
+  0%,100%{transform:rotate(0deg)}
+  50%{transform:rotate(-3deg)}
+}
+@keyframes whiskerR{
+  0%,100%{transform:rotate(0deg)}
+  50%{transform:rotate(3deg)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="lock" id="lock">
+  <div class="card">
+    <h2>💛 Para mi amorcito😍</h2>
+    <input id="pass" type="password" placeholder="fecha anillo">
+    <button onclick="unlock()">Abrir</button>
+    <p id="error" style="color:var(--gold)"></p>
+  </div>
+</div>
+
+<div class="gift" id="gift" style="display:none">
+  <div class="lid"></div>
+  <div class="box">
+    <div class="ribbon-v"></div>
+    <div class="ribbon-h"></div>
+  </div>
+  <p style="margin-top:210px">Toca el regalo 🎁</p>
+</div>
+
+<div class="letter" id="letter" style="display:none">
+  <div id="msg"></div>
+
+  <!-- 🐱 GATO FINAL -->
+  <svg class="cat-end" width="220" viewBox="0 0 240 300">
+
+    <!-- sombra -->
+    <ellipse cx="120" cy="262" rx="72" ry="16" fill="rgba(0,0,0,.18)"/>
+
+    <!-- cola -->
+    <path d="M185 210 q45 20 15 60"
+          stroke="#f4c430"
+          stroke-width="14"
+          fill="none"
+          stroke-linecap="round"/>
+
+    <!-- cuerpo -->
+    <ellipse cx="120" cy="190" rx="68" ry="54" fill="#f4c430"/>
+
+    <!-- panza -->
+    <ellipse cx="120" cy="205" rx="42" ry="36" fill="#fde7a8"/>
+
+    <!-- 🤲 MANOS -->
+    <g>
+      <ellipse cx="95" cy="190" rx="14" ry="11" fill="#f6d365"/>
+      <ellipse cx="145" cy="190" rx="14" ry="11" fill="#f6d365"/>
+
+      <ellipse cx="95" cy="195" rx="6" ry="5" fill="#ff9aa2"/>
+      <ellipse cx="145" cy="195" rx="6" ry="5" fill="#ff9aa2"/>
+
+      <ellipse cx="89" cy="188" rx="3" ry="3" fill="#ffb7c5"/>
+      <ellipse cx="95" cy="185" rx="3" ry="3" fill="#ffb7c5"/>
+      <ellipse cx="101" cy="188" rx="3" ry="3" fill="#ffb7c5"/>
+
+      <ellipse cx="139" cy="188" rx="3" ry="3" fill="#ffb7c5"/>
+      <ellipse cx="145" cy="185" rx="3" ry="3" fill="#ffb7c5"/>
+      <ellipse cx="151" cy="188" rx="3" ry="3" fill="#ffb7c5"/>
+    </g>
+
+    <!-- 🐾 PATAS -->
+    <g>
+      <ellipse cx="92" cy="230" rx="16" ry="11" fill="#f6d365"/>
+      <ellipse cx="148" cy="230" rx="16" ry="11" fill="#f6d365"/>
+
+      <ellipse cx="92" cy="234" rx="6" ry="5" fill="#ff9aa2"/>
+      <ellipse cx="148" cy="234" rx="6" ry="5" fill="#ff9aa2"/>
+
+      <ellipse cx="86" cy="226" rx="3" ry="3" fill="#ffb7c5"/>
+      <ellipse cx="92" cy="224" rx="3" ry="3" fill="#ffb7c5"/>
+      <ellipse cx="98" cy="226" rx="3" ry="3" fill="#ffb7c5"/>
+
+      <ellipse cx="142" cy="226" rx="3" ry="3" fill="#ffb7c5"/>
+      <ellipse cx="148" cy="224" rx="3" ry="3" fill="#ffb7c5"/>
+      <ellipse cx="154" cy="226" rx="3" ry="3" fill="#ffb7c5"/>
+    </g>
+
+    <!-- cabeza -->
+    <ellipse cx="120" cy="110" rx="56" ry="46" fill="#f6d365"/>
+
+    <!-- orejas -->
+    <polygon points="68,100 94,40 110,104" fill="#f6d365"/>
+    <polygon points="172,100 146,40 130,104" fill="#f6d365"/>
+    <polygon points="82,98 94,62 104,102" fill="#ffd1dc"/>
+    <polygon points="158,98 146,62 136,102" fill="#ffd1dc"/>
+
+    <!-- ojos -->
+    <ellipse class="eye" cx="100" cy="115" rx="9" ry="12" fill="#fff"/>
+    <ellipse class="eye" cx="140" cy="115" rx="9" ry="12" fill="#fff"/>
+    <circle cx="102" cy="118" r="4.2" fill="#5a3e36"/>
+    <circle cx="138" cy="118" r="4.2" fill="#5a3e36"/>
+
+    <!-- nariz -->
+    <polygon points="120,130 114,138 126,138" fill="#ff9aa2"/>
+    <path d="M114 140 Q120 145 126 140" stroke="#5a3e36" stroke-width="2" fill="none"/>
+
+    <!-- 🟤 BIGOTES (3 POR LADO + ANIMADOS) -->
+    <g class="whiskers-left">
+      <line x1="92" y1="136" x2="52" y2="130" stroke="#8b5a2b" stroke-width="2"/>
+      <line x1="92" y1="142" x2="52" y2="142" stroke="#8b5a2b" stroke-width="2"/>
+      <line x1="92" y1="148" x2="52" y2="154" stroke="#8b5a2b" stroke-width="2"/>
+    </g>
+
+    <g class="whiskers-right">
+      <line x1="148" y1="136" x2="188" y2="130" stroke="#8b5a2b" stroke-width="2"/>
+      <line x1="148" y1="142" x2="188" y2="142" stroke="#8b5a2b" stroke-width="2"/>
+      <line x1="148" y1="148" x2="188" y2="154" stroke="#8b5a2b" stroke-width="2"/>
+    </g>
+
+    <text x="120" y="292" text-anchor="middle" font-size="30">💛</text>
+  </svg>
+</div>
+
+<script>
+const CLAVE="15/11/2020";
+
+function unlock(){
+  if(pass.value===CLAVE){
+    lock.style.display="none";
+    gift.style.display="block";
+  }else{
+    error.textContent="Contraseña incorrecta";
+  }
+}
+
+const texto =
+`Naty 💛
+
+Hoy no celebro solo un cambio de año,
+celebro que seguimos aquí,
+eligiéndonos,
+aprendiendo a amarnos mejor cada día.
+
+Gracias por tu ternura,
+por tu paciencia,
+por tu forma tan bonita de amar.
+
+Que este nuevo año nos encuentre
+tomados de la mano,
+con fe,
+con amor,
+y con Dios guiando cada paso.
+
+Feliz año y próspero año nuevo,
+mi amor ✨🙏`;
+
+gift.addEventListener("click",()=>{
+  gift.classList.add("open");
+  setTimeout(()=>{
+    gift.classList.add("hide");
+    letter.style.display="block";
+    let i=0;
+    const interval=setInterval(()=>{
+      if(i<texto.length){
+        msg.textContent+=texto[i++];
+      }else{
+        clearInterval(interval);
+      }
+    },45);
+  },1000);
+});
+</script>
+
+</body>
+</html>
